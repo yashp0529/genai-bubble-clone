@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://enemytune"]
+
+[ext_resource type="Script" path="res://scripts/tuning/EnemyTuning.gd" id="1_et"]
+
+[resource]
+script = ExtResource("1_et")
+base_speed = 55.0
+enraged_mult = 2.2
+gravity = 800.0

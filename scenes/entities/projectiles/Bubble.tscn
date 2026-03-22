@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://bubble001"]
+
+[ext_resource type="Script" path="res://scenes/entities/projectiles/Bubble.gd" id="1_bub"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bubble.png" id="2_btex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bub"]
+radius = 7.0
+
+[node name="Bubble" type="Area2D"]
+collision_layer = 8
+collision_mask = 5
+monitoring = true
+monitorable = true
+script = ExtResource("1_bub")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_btex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bub")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="HorizTimer" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+
+[node name="RageTimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true

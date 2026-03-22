@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://player001"]
+
+[ext_resource type="Script" path="res://scenes/entities/player/Player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="2_ptex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pop"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_harm"]
+size = Vector2(14, 14)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ptex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 0.35
+one_shot = true
+
+[node name="PopArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 8
+monitoring = true
+monitorable = false
+
+[node name="PopShape" type="CollisionShape2D" parent="PopArea"]
+shape = SubResource("CircleShape2D_pop")

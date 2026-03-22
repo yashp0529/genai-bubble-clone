@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bubbletune"]
+
+[ext_resource type="Script" path="res://scripts/tuning/BubbleTuning.gd" id="1_bt"]
+
+[resource]
+script = ExtResource("1_bt")
+horiz_speed = 130.0
+float_speed = -35.0
+lifetime = 6.0
+horiz_duration = 0.9
+rage_duration = 4.0

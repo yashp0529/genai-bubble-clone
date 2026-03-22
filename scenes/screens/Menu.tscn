@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3 uid="uid://menu001"]
+
+[ext_resource type="Script" path="res://scenes/screens/Menu.gd" id="1_menu"]
+
+[node name="Menu" type="CanvasLayer"]
+script = ExtResource("1_menu")
+
+[node name="BG" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.02, 0.12, 1)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -60.0
+offset_right = 120.0
+offset_bottom = 60.0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "BUBBLE BOBBLE"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 1.0, 1.0, 1)
+theme_override_colors/font_shadow_color = Color(0.0, 0.5, 0.8, 1)
+
+[node name="Spacer" type="Control" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 16)
+
+[node name="SubLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "  Clone Edition"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.7, 0.9, 1.0, 1)
+
+[node name="Spacer2" type="Control" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+
+[node name="PromptLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Press FIRE / ENTER to Start"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1.0, 1.0, 0.4, 1)

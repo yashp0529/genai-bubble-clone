@@ -1,0 +1,8 @@
+# Godot 4 - Bubble Bobble Clone
+.godot/
+*.import
+export.cfg
+export_presets.cfg
+
+# Ignore Godot-specific lock file
+.godotignore
