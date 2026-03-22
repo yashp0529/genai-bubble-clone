@@ -1,51 +1,77 @@
 # REPORT.md — GenAI Asset Replacement Study
 
 ## Hypothesis
-**H: Current GenAI tools are not production-ready for game asset production — they require heavy cleanup, are hard to control/iterate, and don't reliably produce consistent, shippable results.**
+**H: Current GenAI tools are not production-ready for game asset production — they require heavy cleanup, are hard to control/iterate, and don't reliably produce consistent, usable results.**
 
 ---
 
 ## What I Did
 
-I replaced every visual asset in the Bubble Bobble clone — player, enemy, bubble projectile, tile platform, background, and UI heart — using AI image generation tools. The visual theme was changed from the original cave dinosaur style to an underwater ocean world: a teal pufferfish player, orange crab enemies, coral reef platforms, and a deep ocean background.
+For this assignment, I replaced all the visual assets in the Bubble Bobble clone using AI tools. This included the player, enemy, bubble, tiles, background, and UI elements.
 
-Audio prompts were also planned (see PROMPTS.md) using Suno and Stable Audio for music and SFX respectively.
+I changed the theme of the game to an underwater ocean world. The player became a pufferfish, enemies became crabs, platforms became coral, and the background was changed to a deep ocean style.
+
+I also planned audio using tools like Suno and Stable Audio (details are in PROMPTS.md), although the final audio required manual integration.
 
 ---
 
 ## Evidence
 
 ### Problem 1: Style control is weak
-The biggest issue was getting consistently pixel-art results. Every single image prompt included the words "pixel art" and "retro 16-bit style", but the AI defaulted to a high-resolution painterly illustration style. The outputs looked like detailed game concept art — not game sprites. This is a fundamental mismatch: AI models are trained on internet images where painterly art dominates. True 16×16 pixel art is a niche style that the models don't reliably reproduce.
+One of the biggest problems I faced was controlling the art style. Even when I clearly used prompts like “pixel art” and “retro style,” the AI kept generating high-quality illustration images instead of simple game sprites.
+
+This made it difficult because my game uses very small sprites (like 16x16 or 32x32), but the AI outputs were more like concept art. So the results didn’t match the actual game style.
+
+---
 
 ### Problem 2: Resolution is always wrong
-Every output was 1024×1024 pixels. Game sprites in this project are 16×16–64×64. Downscaling a 1024px AI image to 16px destroys all detail — the image becomes a blurry coloured blob. This meant every sprite needed manual resizing, and in some cases (the UI heart) a complete manual redraw at the target size because the AI output was unusable at scale.
+All generated images were very large (like 1024x1024), while the game needs small sprites.
 
-### Problem 3: Cross-asset consistency is impossible
-The player sprite and enemy sprite came from two separate generations. Even with identical prompt formatting, the lighting style, outline weight, and colour saturation were completely different. You cannot prompt "match the style of my previous image" reliably. In a real game, all characters need a unified visual language. Achieving that would require either heavy manual editing or very controlled workflows (e.g. local Stable Diffusion with locked seeds and LoRAs), which defeats the purpose of "quick" AI generation.
+When I resized these images down to game size, the quality dropped a lot and sometimes the sprites looked broken or unclear. In some cases, I had to manually adjust or fix them to make them usable.
 
-### Problem 4: Tileset seamlessness doesn't exist
-Requesting a "seamless 16×16 tile" produced a large illustration that was clearly not designed to tile. Visible seams appeared immediately when placed in the game engine. Making a proper repeating tile still required manual work in GIMP to clone-stamp the edges.
+---
+
+### Problem 3: Consistency between assets is difficult
+Another issue was that different assets did not match each other properly.
+
+Even when I used similar prompts, the player, enemy, and other assets looked different in style (colors, outlines, shading). It was hard to make everything look like part of the same game.
+
+This means AI does not easily create a consistent style across multiple assets.
+
+---
+
+### Problem 4: Tiles are not seamless
+When I tried to generate tiles (platforms), they were not properly seamless.
+
+When placed in the game, visible lines and gaps appeared between tiles. I had to manually adjust or crop parts to make them fit better.
+
+---
 
 ### Problem 5: Iteration is slow and unpredictable
-Jonathan Blow's critique — "try it 10 times and it won't work nine times" — aligned with experience here. Small prompt changes (e.g. adding "side-view facing left" for the crab) produced large, unpredictable style changes rather than targeted fixes. There is no reliable way to say "keep everything the same, just flip the character." This makes iteration expensive.
+Making small changes using prompts was difficult.
+
+For example, when I tried to slightly change a design, the AI would generate something completely different instead of making a small improvement. This made the process slower and required multiple attempts.
 
 ---
 
 ## Conclusion
 
-The hypothesis **is supported** by this study. For game sprite production specifically, GenAI tools in their current form are not production-ready as a standalone solution. They are useful for:
-- Rapid concept art and mood boards  
-- Generating textures that get heavily edited afterward
-- Inspiration and style reference
+Based on my experience, the hypothesis is correct.
 
-They are **not** reliable for:
-- Pixel art at correct target sizes
-- Consistent multi-asset visual style
-- Seamless tilesets
-- Precise iteration (small controlled changes)
+GenAI tools are helpful for generating ideas and basic assets, but they are not fully ready for game production.
 
-The time cost of prompting, reviewing, and manually fixing AI outputs for this six-sprite project was comparable to — or greater than — drawing equivalent sprites by hand in a pixel art editor like Aseprite. For a larger production, the cleanup cost compounds significantly.
+They are useful for:
+- Getting initial concepts
+- Generating rough visuals
+- Inspiration
+
+But they are not reliable for:
+- Small pixel art sprites
+- Consistent style across assets
+- Seamless tiles
+- Precise control and iteration
+
+Overall, I spent a significant amount of time generating, testing, fixing, and adjusting assets.
 
 ---
 
@@ -53,10 +79,12 @@ The time cost of prompting, reviewing, and manually fixing AI outputs for this s
 
 | Asset | Manual Time | What was done |
 |---|---|---|
-| player_sprite | ~10 min | Background cleanup, resize |
-| enemy_sprite | ~10 min | Background cleanup, orientation |
-| bubble_sprite | ~5 min | Fringe removal on alpha |
-| tileset | ~20 min | Crop, seam repair, tile test |
-| background | ~5 min | Aspect ratio crop |
-| ui_heart | ~15 min | Full redraw at 8×8 — AI result unusable |
-| **Total** | **~65 min** | |
+| player_sprite | ~40 min | Resizing, fixing quality issues, scaling in Godot |
+| enemy_sprite | ~35 min | Background cleanup, resizing, alignment |
+| bubble_sprite | ~25 min | Size adjustment, transparency fixes |
+| tileset | ~50 min | Cropping, fixing seams, testing in game |
+| background | ~30 min | Resizing and adjusting display |
+| ui_heart | ~20 min | Fixing size and UI alignment |
+| **Total** | **~250 min** | |
+
+---
